@@ -1,0 +1,8 @@
+# Runtime
+boto3>=1.34          # Bedrock (Claude) advisory + DynamoDB state
+lightgbm>=4.0        # risk predictor (optional — rule-based fallback if absent)
+numpy>=1.24          # feature vector for the model
+pyspark>=3.4         # SparkListener (reference; production listener is JVM-side)
+
+# Dev / test
+pytest>=8.0

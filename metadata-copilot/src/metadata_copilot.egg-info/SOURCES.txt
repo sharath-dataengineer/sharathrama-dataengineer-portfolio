@@ -1,0 +1,10 @@
+LICENSE
+README.md
+pyproject.toml
+src/metadata_copilot/__init__.py
+src/metadata_copilot.egg-info/PKG-INFO
+src/metadata_copilot.egg-info/SOURCES.txt
+src/metadata_copilot.egg-info/dependency_links.txt
+src/metadata_copilot.egg-info/requires.txt
+src/metadata_copilot.egg-info/top_level.txt
+src/metadata_copilot/api/app.py

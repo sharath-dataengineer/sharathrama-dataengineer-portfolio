@@ -1,0 +1,7 @@
+# The streaming pipeline runs on Spark Structured Streaming + the Redshift
+# connector. The DQ validation rules are also provided as a pure-Python
+# reference (validation.py) that needs no Spark.
+pyspark>=3.4
+
+# Dev / test
+pytest>=8.0

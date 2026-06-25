@@ -1,0 +1,173 @@
+openapi: 3.1.0
+info:
+  title: Metadata Copilot API
+  version: 0.1.0
+  description: AI assistant for data platform metadata, lineage, and SQL generation.
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /v1/chat:
+    post:
+      summary: Natural language metadata query
+      operationId: chat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Copilot response with citations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+
+  /v1/lineage/{fqn}:
+    get:
+      summary: Get table lineage graph
+      parameters:
+        - name: fqn
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: depth
+          in: query
+          schema:
+            type: integer
+            default: 3
+      responses:
+        '200':
+          description: Lineage nodes and edges
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LineageGraph'
+
+  /v1/ownership/{fqn}:
+    get:
+      summary: Get table ownership
+      parameters:
+        - name: fqn
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Owner team and contacts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ownership'
+
+  /v1/sql/generate:
+    post:
+      summary: Generate SQL from natural language
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SqlGenerateRequest'
+      responses:
+        '200':
+          description: Draft SQL with table citations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SqlGenerateResponse'
+
+components:
+  schemas:
+    ChatRequest:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+        domain:
+          type: string
+          description: Scope responses to data domain
+
+    Citation:
+      type: object
+      properties:
+        source:
+          type: string
+          enum: [openmetadata, runbook, freshness]
+        reference:
+          type: string
+
+    ChatResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+        suggested_actions:
+          type: array
+          items:
+            type: string
+
+    LineageGraph:
+      type: object
+      properties:
+        nodes:
+          type: array
+          items:
+            type: object
+            properties:
+              fqn:
+                type: string
+              type:
+                type: string
+        edges:
+          type: array
+          items:
+            type: object
+            properties:
+              from:
+                type: string
+              to:
+                type: string
+
+    Ownership:
+      type: object
+      properties:
+        team:
+          type: string
+        slack_channel:
+          type: string
+        oncall:
+          type: string
+
+    SqlGenerateRequest:
+      type: object
+      required: [question]
+      properties:
+        question:
+          type: string
+        default_schema:
+          type: string
+
+    SqlGenerateResponse:
+      type: object
+      properties:
+        sql:
+          type: string
+        tables_used:
+          type: array
+          items:
+            type: string
+        warnings:
+          type: array
+          items:
+            type: string

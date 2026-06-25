@@ -1,0 +1,2 @@
+[console_scripts]
+iceberg-health = iceberg_health.cli.main:main

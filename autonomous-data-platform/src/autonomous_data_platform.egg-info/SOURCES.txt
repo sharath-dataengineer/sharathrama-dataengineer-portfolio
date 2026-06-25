@@ -1,0 +1,14 @@
+LICENSE
+README.md
+pyproject.toml
+src/autonomous_data_platform.egg-info/PKG-INFO
+src/autonomous_data_platform.egg-info/SOURCES.txt
+src/autonomous_data_platform.egg-info/dependency_links.txt
+src/autonomous_data_platform.egg-info/requires.txt
+src/autonomous_data_platform.egg-info/top_level.txt
+src/autonomous_platform/__init__.py
+src/autonomous_platform/monitors/__init__.py
+src/autonomous_platform/monitors/freshness.py
+src/autonomous_platform/services/__init__.py
+src/autonomous_platform/services/rca.py
+tests/test_platform.py
