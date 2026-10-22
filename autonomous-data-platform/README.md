@@ -139,4 +139,4 @@ autonomous-data-platform/
 
 ## Author
 
-**Sharath Rama** — Data Engineer · 11+ years building production data platforms
+**Sharath Rama** — Staff Data Engineer · 12+ years building production data platforms

@@ -31,7 +31,7 @@ The patterns here reflect decisions made under real constraints:
 
 - **Customer 360 / CDC / Streaming** — built from unifying CRM, clickstream, and contact-center sources into a governed lakehouse, with exactly-once ingestion and sub-hour freshness for activation.
 - **Lakehouse / FinOps** — informed by a **~60% ETL runtime reduction** and **$50K+/year** cloud cost reduction delivered through medallion redesign, Iceberg compaction economics, and EMR right-sizing.
-- **Observability / Governance** — shaped by operating **60+ production Spark pipelines** where freshness, lineage, and ownership had to be answerable during incidents, not reconstructed after them.
+- **Observability / Governance** — shaped by operating **100+ production Spark pipelines** where freshness, lineage, and ownership had to be answerable during incidents, not reconstructed after them.
 
 Where a pattern cites specific numbers, they are representative of production workloads at this scale, generalized to protect confidentiality.
 

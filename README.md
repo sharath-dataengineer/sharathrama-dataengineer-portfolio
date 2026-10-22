@@ -41,4 +41,4 @@ Repeat for each flagship repo. Pin all six on your GitHub profile.
 
 ## Author
 
-**Sharath Rama** — Data Engineer · 11+ years · Spark · Kafka · Iceberg · AWS
+**Sharath Rama** — Staff Data Engineer · 12+ years · Spark · Kafka · Delta Lake · AWS

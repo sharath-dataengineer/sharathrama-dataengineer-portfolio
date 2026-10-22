@@ -193,7 +193,7 @@ The dashboards built on this foundation served **100+ stakeholders** across prod
 - Made **revenue attribution auditable** — every booked unit traces back to a contact, an expert, a recommendation, a region, and a channel.
 - Enabled the AI/ML team to **close the loop**: recommendation responses flow back as labeled training signal.
 - Built the foundation to **fan out to new regions and products as configuration**, turning a multi-week "new market" project into a config change plus DQ validation.
-- Aligns with my broader track record: **60+ production Spark pipelines**, **40% runtime improvement** and **30% compute cost reduction** at this scale, **$50K+/yr** cloud savings, and **70% faster incident resolution** via the companion monitoring system *(representative; see [profile](../profile/README.md))*.
+- Aligns with my broader track record: **100+ production Spark pipelines**, **40% runtime improvement** and **30% compute cost reduction** at this scale, **$50K+/yr** cloud savings, and **70% faster incident resolution** via the companion monitoring system *(representative; see [profile](../profile/README.md))*.
 
 ---
 

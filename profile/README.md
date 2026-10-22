@@ -2,13 +2,14 @@
 
 <h1>Sharath Rama</h1>
 
-<h3>Data Engineer &nbsp;|&nbsp; Platform Architecture &nbsp;|&nbsp; Lakehouse &nbsp;|&nbsp; Streaming &nbsp;|&nbsp; GenAI for Data</h3>
+<h3>Staff Data Engineer &nbsp;|&nbsp; Platform Architecture &nbsp;|&nbsp; Lakehouse &nbsp;|&nbsp; Streaming &nbsp;|&nbsp; GenAI for Data</h3>
 
 <p><em>I build data platforms that operate themselves — not just pipelines that run on schedules.</em></p>
 
 <p>
-  <img src="https://img.shields.io/badge/Experience-11%2B%20Years-0A66C2?style=flat-square" alt="Experience"/>
-  <img src="https://img.shields.io/badge/Spark%20Pipelines-150%2B%20Production-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="Spark"/>
+  <a href="https://sharath-dataengineer.github.io"><img src="https://img.shields.io/badge/Website-sharath--dataengineer.github.io-5CCFE6?style=flat-square" alt="Website"/></a>
+  <img src="https://img.shields.io/badge/Experience-12%2B%20Years-0A66C2?style=flat-square" alt="Experience"/>
+  <img src="https://img.shields.io/badge/Spark%20Pipelines-100%2B%20Production-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="Spark"/>
   <img src="https://img.shields.io/badge/Pipeline%20Runtime%20Improvement-40%25-22C55E?style=flat-square" alt="ETL"/>
   <img src="https://img.shields.io/badge/Cloud%20Cost%20Savings-%2450K%2B%2Fyear-F59E0B?style=flat-square" alt="Cost"/>
   <img src="https://img.shields.io/badge/Incident%20Resolution-70%25%20Faster-8B5CF6?style=flat-square" alt="Incident"/>
@@ -20,7 +21,7 @@
 
 ## Professional Summary
 
-Data Engineer with 11+ years architecting 60+ terabyte lakehouse platforms on AWS and Apache Spark — across financial services, insurance, telecoms, and financial-software SaaS. I set technical direction, define org-wide engineering standards, and drive adoption across data engineering teams. Track record of 30%+ cost takeouts and 30–40% performance gains from architecture-level intervention — not just code tuning.
+Staff Data Engineer with 12+ years architecting 60+ terabyte lakehouse platforms on AWS and Apache Spark — across financial services, insurance, telecoms, and financial-software SaaS. I set technical direction, define org-wide engineering standards, and drive adoption across data engineering teams. Track record of 30%+ cost takeouts and 30–40% performance gains from architecture-level intervention — not just code tuning.
 
 ---
 
@@ -48,7 +49,7 @@ Engineers who claim everything as production experience aren't being honest. Her
 | Architecture | What I Have Actually Owned |
 |---|---|
 | **Medallion Lakehouse (CDC/SCD2)** | Bronze/Silver/Gold on S3 + EMR Serverless; SCD2 star-schema marts; advanced partitioning and merge strategies |
-| **Declarative Config-Driven Pipelines** | 150+ logical Spark pipelines as HOCON config; zero bespoke Spark code per table; multi-region/multi-environment parameterization — see [enterprise-data-foundation](https://github.com/sharath-dataengineer/enterprise-data-foundation) |
+| **Declarative Config-Driven Pipelines** | ~74 logical Spark pipelines as HOCON config; zero bespoke Spark code per table; multi-region/multi-environment parameterization — see [enterprise-data-foundation](https://github.com/sharath-dataengineer/enterprise-data-foundation) |
 | **Real-Time Kafka Ingestion** | Streaming pipelines at peak load; sub-5-minute latency; 50+ stakeholders across product, analytics, and leadership |
 | **Multi-System Funnel Attribution** | 7-day first-touch attribution across 5 source systems with no shared key — contact center → CRM → sales booking |
 | **Data Quality as a Gate** | Golden-check DQ gates blocking publish (not just alerting); test coverage lifted from ~30% to >90% of active pipelines |
@@ -71,7 +72,7 @@ Engineers who claim everything as production experience aren't being honest. Her
 
 | Metric | Result | Context |
 |---|---|---|
-| Production Spark pipelines owned | **150+** | Across financial, CRM, clickstream, contact center, and billing domains |
+| Production Spark pipelines owned | **100+** | Across financial, CRM, clickstream, contact center, and billing domains |
 | Pipeline failure reduction | **−40%** | Defined and drove org-wide adoption of partitioning, merge, and SCD2 standards |
 | Pipeline runtime improvement | **40%** | CDC-aware medallion lakehouse + Spark execution tuning + partition strategy on EMR Serverless |
 | Compute cost reduction | **30%** | EMR Serverless right-sizing, shuffle reduction, partition strategy |
@@ -86,7 +87,7 @@ Engineers who claim everything as production experience aren't being honest. Her
 
 ## Production Work
 
-Three repositories documenting systems I built and operated at Intuit. Real incidents, real metrics, real architectural decisions.
+Three repositories documenting systems I built and operated at a large financial-software company. Real incidents, real metrics, real architectural decisions.
 
 <table>
 <tr>
@@ -98,7 +99,7 @@ Three repositories documenting systems I built and operated at Intuit. Real inci
 ![Attribution](https://img.shields.io/badge/7--Day%20Attribution-Funnel%20Analytics-0A66C2?style=flat-square)
 ![DQ](https://img.shields.io/badge/DQ%20Gate%20Pattern-50%25%20Incident%20Reduction-22C55E?style=flat-square)
 
-A config-driven Spark-on-EMR analytics foundation stitching contact-center, CRM, clickstream, and sales-booking data into a governed recommendation→revenue funnel. 150+ logical pipelines as HOCON config (zero bespoke Spark code per table), 7-day first-touch attribution across 5 source systems with no shared key, DQ gates that block publishing to executive dashboards. Deployed across multiple environments and regional configurations.
+A config-driven Spark-on-EMR analytics foundation stitching contact-center, CRM, clickstream, and sales-booking data into a governed recommendation→revenue funnel. ~74 logical pipelines as HOCON config (zero bespoke Spark code per table), 7-day first-touch attribution across 5 source systems with no shared key, DQ gates that block publishing to executive dashboards. Deployed across multiple environments and regional configurations.
 
 </td>
 <td width="50%" valign="top">
@@ -143,7 +144,7 @@ Design thinking, architecture patterns, and depth knowledge — demonstrating ho
 ![Spark](https://img.shields.io/badge/Apache%20Spark-Performance-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
 ![Benchmarks](https://img.shields.io/badge/Production%20Benchmarks-Included-F59E0B?style=flat-square)
 
-A production-grounded Spark performance playbook covering shuffle tuning, join strategy selection, AQE configuration, memory management, partition sizing, and EMR cluster configuration. Every technique applied on real workloads: 40% faster pipelines and 30% compute cost reduction at peak Intuit scale; comparable gains at earlier roles across insurance, finance data, and legal/financial data platforms.
+A production-grounded Spark performance playbook covering shuffle tuning, join strategy selection, AQE configuration, memory management, partition sizing, and EMR cluster configuration. Every technique applied on real workloads: 40% faster pipelines and 30% compute cost reduction at peak-season scale; comparable gains at earlier roles across insurance, finance data, and legal/financial data platforms.
 
 </td>
 <td width="50%" valign="top">
@@ -154,7 +155,7 @@ A production-grounded Spark performance playbook covering shuffle tuning, join s
 ![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
 ![Iceberg](https://img.shields.io/badge/Iceberg-0A66C2?style=flat-square)
 
-Reference architecture for a self-operating data platform — extending the production monitoring patterns from `pipeline-health-monitor` into a fuller vision: schema drift detection, AI-powered RCA, cost attribution, and an LLM copilot. The monitoring core is derived from the production system at Intuit; the broader integrated platform is the architecture I would design given the mandate and a greenfield.
+Reference architecture for a self-operating data platform — extending the production monitoring patterns from `pipeline-health-monitor` into a fuller vision: schema drift detection, AI-powered RCA, cost attribution, and an LLM copilot. The monitoring core is derived from a production system I built at a financial-software company; the broader integrated platform is the architecture I would design given the mandate and a greenfield.
 
 </td>
 </tr>
@@ -212,7 +213,7 @@ The work that had the highest organizational leverage was not the pipelines I bu
 
 ### Org-Wide Standards — 40% Pipeline Failure Reduction
 
-At Intuit, each data engineering team was solving the same problems independently: how to partition a table, how to handle SCD2 merges, how to structure incremental loads, how to write DQ checks. The result was fragmentation — teams with different merge strategies, different partitioning patterns, and pipelines that failed in unique, tribal-knowledge-dependent ways.
+At a large financial-software company, each data engineering team was solving the same problems independently: how to partition a table, how to handle SCD2 merges, how to structure incremental loads, how to write DQ checks. The result was fragmentation — teams with different merge strategies, different partitioning patterns, and pipelines that failed in unique, tribal-knowledge-dependent ways.
 
 I defined and drove org-wide adoption of:
 
@@ -266,7 +267,7 @@ Bad data downstream is almost always caused by a missing constraint upstream. I 
 
 ## Career Arc
 
-11+ years across five industries and four platform generations. Each role tackled a harder problem than the last.
+12+ years across five industries and four platform generations. Each role tackled a harder problem than the last.
 
 | Period | Industry | Stack | Key Outcome |
 |---|---|---|---|
@@ -282,6 +283,7 @@ Bad data downstream is almost always caused by a missing constraint upstream. I 
 
 For architecture discussions, technical collaboration, or Data Engineering opportunities:
 
+- **Website:** [sharath-dataengineer.github.io](https://sharath-dataengineer.github.io)
 - **Email:** sharathrama.de@gmail.com
 - **LinkedIn:** [linkedin.com/in/sharathde](https://www.linkedin.com/in/sharathde)
 - **GitHub:** Open an issue or start a discussion on any repository above.
@@ -290,6 +292,6 @@ For architecture discussions, technical collaboration, or Data Engineering oppor
 
 <div align="center">
 
-<sub>Data Engineer &nbsp;|&nbsp; 11+ years &nbsp;|&nbsp; Platform Architecture &nbsp;|&nbsp; Lakehouse &nbsp;|&nbsp; Streaming &nbsp;|&nbsp; GenAI for Data</sub>
+<sub>Staff Data Engineer &nbsp;|&nbsp; 12+ years &nbsp;|&nbsp; Platform Architecture &nbsp;|&nbsp; Lakehouse &nbsp;|&nbsp; Streaming &nbsp;|&nbsp; GenAI for Data</sub>
 
 </div>

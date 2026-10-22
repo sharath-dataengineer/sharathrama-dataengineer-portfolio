@@ -22,7 +22,7 @@ Each topic includes production guidance and `examples/`.
 
 ## Grounded in Production
 
-Every technique here was applied on real workloads, not synthetic benchmarks. Over 12+ years — most recently at a large US financial-software company running **60+ production Spark pipelines** across CRM, clickstream, contact-center, and billing/analytics domains — these patterns delivered:
+Every technique here was applied on real workloads, not synthetic benchmarks. Over 12+ years — most recently at a large US financial-software company running **100+ production Spark pipelines** across CRM, clickstream, contact-center, and billing/analytics domains — these patterns delivered:
 
 - **40% faster pipeline runtimes** at the most recent role through CDC-aware medallion lakehouse architecture, join-strategy selection, skew handling, and partition redesign. Earlier engagements in insurance, finance, and legal/financial data delivered **30–60% runtime reductions** through similar architecture-level redesigns.
 - **30% compute cost reduction** from EMR Serverless right-sizing, shuffle reduction, and executor tuning.
