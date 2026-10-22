@@ -25,7 +25,7 @@ Each architecture is self-contained with problem statement, diagrams, tradeoffs,
 
 ## Grounded in Production
 
-These are not whiteboard patterns. They are distilled from 11+ years designing and operating data platforms at scale — most recently at Intuit serving multiple business domains (CRM, clickstream behavioral data, contact-center event streams, and billing/analytics).
+These are not whiteboard patterns. They are distilled from 12+ years designing and operating data platforms at scale — most recently at a large US financial-software company serving multiple business domains (CRM, clickstream behavioral data, contact-center event streams, and billing/analytics).
 
 The patterns here reflect decisions made under real constraints:
 

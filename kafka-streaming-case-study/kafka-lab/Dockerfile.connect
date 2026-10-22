@@ -1,0 +1,6 @@
+FROM confluentinc/cp-kafka-connect:7.6.1
+
+# Install Debezium PostgreSQL connector (CDC source)
+# and Confluent S3 sink connector (Kafka → S3/MinIO)
+RUN confluent-hub install --no-prompt debezium/debezium-connector-postgresql:2.5.4
+RUN confluent-hub install --no-prompt confluentinc/kafka-connect-s3:10.5.7

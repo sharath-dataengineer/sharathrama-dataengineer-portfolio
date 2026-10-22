@@ -5,7 +5,7 @@
 
 ## What This Is
 
-The pipeline monitoring core — SparkListener event capture → LightGBM risk scoring → Claude-powered root cause advisory — is a production system I built and operated at Intuit. That system is documented as a full case study in [`pipeline-health-monitor`](../pipeline-health-monitor/).
+The pipeline monitoring core — SparkListener event capture → LightGBM risk scoring → Claude-powered root cause advisory — is a production system I built and operated at a large US financial-software company. That system is documented as a full case study in [`pipeline-health-monitor`](../pipeline-health-monitor/).
 
 This repository extends those production patterns into a reference architecture for a fully autonomous data platform: what happens when you apply the same proactive-intelligence approach across schema drift, cost attribution, lineage, and governance simultaneously. The monitoring components here are derived from that production work. The broader integrated platform represents the architecture I would design given the mandate and a greenfield.
 

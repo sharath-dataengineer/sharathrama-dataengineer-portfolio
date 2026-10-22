@@ -6,7 +6,7 @@
 
 ## TL;DR
 
-- **Domain:** Intuit processes millions of transactions per day, with a sharp volume spike during peak season (think: tax filing deadlines). Business and product stakeholders needed near-real-time visibility into these transactions — not yesterday's batch numbers.
+- **Domain:** The company processes millions of transactions per day, with a sharp volume spike during peak season (think: annual filing deadlines). Business and product stakeholders needed near-real-time visibility into these transactions — not yesterday's batch numbers.
 - **The data problem:** Batch pipelines refreshing every few hours could not answer "what is happening right now?" during peak. Leadership, operations, and product teams — 100+ stakeholders — were making decisions on stale data during the highest-stakes window of the year.
 - **What I built:** Kafka-based streaming pipelines processing millions of daily transactions with **sub-5-minute end-to-end latency**, powering near-real-time analytics dashboards across product, analytics, and leadership teams — with full DQ gates on the streaming layer.
 - **The hard parts:** Peak-load handling without SLA breach, exactly-once delivery across Kafka → Spark → warehouse, inline DQ on a continuous stream, and schema evolution without pipeline downtime.
@@ -16,7 +16,7 @@
 
 ## 1. The Business Problem
 
-Peak season at Intuit is not a gradual ramp. Volume spikes sharply and the business needs to react in near-real-time: operations teams monitoring transaction throughput, product teams watching funnel conversion, leadership tracking revenue pacing against targets. A batch pipeline refreshing every 2–4 hours cannot answer "is something wrong right now?" at 9 AM on a filing deadline day.
+Peak season at this company is not a gradual ramp. Volume spikes sharply and the business needs to react in near-real-time: operations teams monitoring transaction throughput, product teams watching funnel conversion, leadership tracking revenue pacing against targets. A batch pipeline refreshing every 2–4 hours cannot answer "is something wrong right now?" at 9 AM on a filing deadline day.
 
 The specific questions that could not be answered with batch:
 

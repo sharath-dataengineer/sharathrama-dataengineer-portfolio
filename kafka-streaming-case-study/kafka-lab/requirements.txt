@@ -1,0 +1,13 @@
+# Kafka client — C-backed, production-grade (same lib used in real pipelines)
+# [avro] extra pulls in fastavro for Avro serialization (Lab 06)
+confluent-kafka[avro]>=2.3.0
+
+# AWS/MinIO SDK — used to verify S3 sink output and in Silver/Gold transforms
+boto3>=1.34.0
+
+# HTTP — used to register Kafka Connect connectors via REST API
+requests>=2.31.0
+
+# Data processing — Silver and Gold layer transforms (Lab 06)
+pandas>=2.1.0
+pyarrow>=14.0.0

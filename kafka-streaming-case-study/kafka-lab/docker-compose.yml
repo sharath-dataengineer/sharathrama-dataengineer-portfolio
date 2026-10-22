@@ -1,0 +1,172 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Local Kafka lab — no cloud, no approvals.
+#
+# Services:
+#   redpanda       — single-broker Kafka-compatible (KRaft, no ZooKeeper)
+#                    + built-in Schema Registry
+#   console        — Redpanda Console UI at http://localhost:8080
+#   kafka-connect  — Connect runtime with Debezium (CDC) + S3 sink pre-installed
+#   postgres       — CDC source (wal_level=logical)
+#   minio          — local S3-compatible object store
+#   minio-setup    — one-shot bucket creation
+#
+# Port mapping (same as original — no Python script changes needed):
+#   localhost:9092  — Kafka broker (scripts on your Mac)
+#   localhost:8081  — Schema Registry
+#   localhost:8080  — Console UI
+#   localhost:8083  — Kafka Connect
+#   localhost:5432  — Postgres
+#   localhost:9000  — MinIO S3 API
+#   localhost:9001  — MinIO Console
+#
+# Two listener names:
+#   external (localhost:9092)   — Python scripts on your Mac
+#   internal (redpanda:29092)   — inter-container (Connect, Console)
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  redpanda:
+    image: redpandadata/redpanda:v24.1.1
+    container_name: redpanda
+    command:
+      - redpanda
+      - start
+      - --kafka-addr internal://0.0.0.0:29092,external://0.0.0.0:9092
+      - --advertise-kafka-addr internal://redpanda:29092,external://localhost:9092
+      - --schema-registry-addr internal://0.0.0.0:18081,external://0.0.0.0:8081
+      - --pandaproxy-addr internal://0.0.0.0:28082,external://0.0.0.0:8082
+      - --advertise-pandaproxy-addr internal://redpanda:28082,external://localhost:8082
+      - --rpc-addr redpanda:33145
+      - --advertise-rpc-addr redpanda:33145
+      - --mode dev-container
+      - --smp 1
+      - --default-log-level=warn
+    ports:
+      - "9092:9092"    # Kafka (host access)
+      - "8081:8081"    # Schema Registry (host access)
+      - "8082:8082"    # Pandaproxy REST
+      - "9644:9644"    # Admin API
+    volumes:
+      - redpanda-data:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -E 'Healthy:.+true' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 20s
+
+  console:
+    image: redpandadata/console:v2.5.2
+    container_name: console
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    entrypoint: /bin/sh
+    command: >
+      -c 'printf "kafka:\n  brokers: [\"redpanda:29092\"]\nschemaRegistry:\n  enabled: true\n  urls: [\"http://redpanda:18081\"]\n" > /tmp/config.yml
+      && /app/console --config.filepath=/tmp/config.yml'
+
+  kafka-connect:
+    build:
+      context: .
+      dockerfile: Dockerfile.connect
+    container_name: kafka-connect
+    depends_on:
+      redpanda:
+        condition: service_healthy
+      minio-setup:
+        condition: service_completed_successfully
+    ports:
+      - "8083:8083"
+    environment:
+      CONNECT_BOOTSTRAP_SERVERS: redpanda:29092
+      CONNECT_REST_PORT: 8083
+      CONNECT_REST_ADVERTISED_HOST_NAME: kafka-connect
+      CONNECT_GROUP_ID: kafka-connect-group
+      CONNECT_CONFIG_STORAGE_TOPIC: _connect-configs
+      CONNECT_OFFSET_STORAGE_TOPIC: _connect-offsets
+      CONNECT_STATUS_STORAGE_TOPIC: _connect-status
+      CONNECT_CONFIG_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_OFFSET_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_STATUS_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_KEY_CONVERTER: org.apache.kafka.connect.storage.StringConverter
+      CONNECT_VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE: "false"
+      CONNECT_PLUGIN_PATH: /usr/share/java,/usr/share/confluent-hub-components
+      CONNECT_SCHEMA_REGISTRY_URL: http://redpanda:18081
+      AWS_PROFILE: ${AWS_PROFILE:-care_dm_prd}
+    volumes:
+      - ~/.aws:/root/.aws:ro
+    healthcheck:
+      test: curl -f http://localhost:8083/connectors || exit 1
+      interval: 15s
+      timeout: 10s
+      retries: 15
+      start_period: 60s
+
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: lab
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=4
+      - -c
+      - max_wal_senders=4
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./lab/04_cdc/seed.sql:/docker-entrypoint-initdb.d/seed.sql
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    ports:
+      - "19000:9000"
+      - "19001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: curl -f http://localhost:9000/minio/health/live || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  minio-setup:
+    image: minio/mc:latest
+    container_name: minio-setup
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 minioadmin minioadmin &&
+      mc mb local/kafka-sink --ignore-existing &&
+      echo '[OK] bucket kafka-sink ready'
+      "
+
+volumes:
+  redpanda-data:
+  postgres-data:
+  minio-data:

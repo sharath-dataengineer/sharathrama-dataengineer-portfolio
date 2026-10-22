@@ -1,6 +1,6 @@
 # Expert Recommendation & Conversion Data Foundation
 
-> A production case study: the analytics data foundation behind an AI-guided, expert-assisted sales-and-retention program at Intuit. It stitches contact-center, CRM, clickstream, product-ecosystem, and sales-booking data into a single governed funnel — from *a recommendation made on a support call* all the way to *units and revenue booked days later* — so the business can finally measure, attribute, and optimize the program end to end.
+> A production case study: the analytics data foundation behind an AI-guided, expert-assisted sales-and-retention program at a large US financial-software company. It stitches contact-center, CRM, clickstream, product-ecosystem, and sales-booking data into a single governed funnel — from *a recommendation made on a support call* all the way to *units and revenue booked days later* — so the business can finally measure, attribute, and optimize the program end to end.
 
 > **Confidentiality note.** This is an anonymized account of a system I designed and built. Employer, internal project, product, system names are removed. **All schema, table, and column names in this repository are illustrative placeholders — not the real identifiers.** Scale and outcome figures are **representative** of production workloads at this scale, generalized to protect confidentiality. The code under [`examples/`](./examples/) is rewritten reference material that demonstrates the patterns — it is not the original source.
 
@@ -18,7 +18,7 @@
 
 ## 1. The Business Problem
 
-Intuit runs a network of **tens of thousands of product experts** who handle **millions of customer interactions a year** *(representative)*. Historically these interactions were purely transactional: the customer calls with a problem, the expert solves it, the case closes.
+The company runs a network of **tens of thousands of product experts** who handle **millions of customer interactions a year** *(representative)*. Historically these interactions were purely transactional: the customer calls with a problem, the expert solves it, the case closes.
 
 The program reframed the interaction as *relational*. While resolving the issue, the expert is shown **AI-guided recommendations** — either a **Retention** play (an at-risk customer is nudged toward a feature that addresses their pain) or an **Attach** play (a low-risk customer is offered an adjacent product in the ecosystem: payments, payroll, time-tracking, and so on). If the customer is interested, the expert creates a CRM **lead**, warm-transfers to a sales expert, and the lead may convert to an **opportunity** and then an **order**.
 
